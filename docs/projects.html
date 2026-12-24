@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects - Meg QA Portfolio</title>
+    <script>
+        if (localStorage.getItem('theme') !== 'light') {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -12,11 +17,12 @@
     <!-- NAVBAR -->
     <nav>
         <div class="logo">
-            <a href="index.html"><strong>Meg QA</strong></a>
+            <a href="index.html"><strong>meg<span>dev</span></strong></a>
         </div>
         <div class="nav-links">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
+            <a href="experience.html">Experience</a>
             <a href="projects.html">Projects</a>
 
             <!-- Dark mode toggle -->
@@ -46,14 +52,14 @@
             I plan to create test cases for and automate in the future</h3>
 
         </button>
-        <button id= 'loginButton' onclick="window.location.href='login.html'">
+        <button id= 'loginButton' onclick="window.location.href='projects/p-login/login.html'">
             Login Page
         </button>
 
     </div>
     <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 megDever0</p>
+        <p>&copy; 2026 megDev</p>
         <div class="social-links">
             <a href='https://www.linkedin.com/in/megandevereux/' target="_blank" class="social-btn"
                 aria-label="LinkedIn">

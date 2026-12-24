@@ -10,18 +10,11 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 const toggle = document.getElementById('theme-toggle');
 
-// Check stored preference
-if(localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark-mode');
-    toggle.checked = true;
-}
+// Default to dark mode unless light mode was explicitly saved.
+toggle.checked = localStorage.getItem('theme') !== 'light';
+document.documentElement.classList.toggle('dark-mode', toggle.checked);
 
 toggle.addEventListener('change', () => {
-    document.body.classList.toggle('dark-mode');
-
-    if(document.body.classList.contains('dark-mode')) {
-        localStorage.setItem('theme', 'dark');
-    } else {
-        localStorage.setItem('theme', 'light');
-    }
+    document.documentElement.classList.toggle('dark-mode', toggle.checked);
+    localStorage.setItem('theme', toggle.checked ? 'dark' : 'light');
 });
