@@ -4,7 +4,7 @@ const passwordInput = document.getElementById("password");
 const successMessage = document.getElementById("success-message");
 
 // Only run login code if form exists
-if(form) {
+if (form) {
   function validatePassword(password) {
     const minLength = 12;
     const hasNumber = /\d/.test(password);
@@ -27,7 +27,7 @@ if(form) {
     return { valid: true };
   }
 
-  form.addEventListener("submit", function(e) {
+  form.addEventListener("submit", function (e) {
     e.preventDefault();
 
     let valid = true;
@@ -37,7 +37,7 @@ if(form) {
 
     // Username validation
     const username = usernameInput.value.trim();
-    if(username.length < 4) {
+    if (username.length < 4) {
       usernameInput.nextElementSibling.textContent = "Username must be at least 4 characters.";
       valid = false;
     }
@@ -45,12 +45,12 @@ if(form) {
     // Password validation
     const password = passwordInput.value.trim();
     const passwordValidation = validatePassword(password);
-    if(!passwordValidation.valid) {
+    if (!passwordValidation.valid) {
       passwordInput.nextElementSibling.textContent = passwordValidation.error;
       valid = false;
     }
 
-    if(valid) {
+    if (valid) {
       successMessage.style.display = "block";
       // Store username in sessionStorage and redirect to welcome page after 3 seconds
       const username = usernameInput.value.trim();
@@ -62,4 +62,24 @@ if(form) {
       successMessage.style.display = "none";
     }
   });
+
+  /* Dark mode toggle */
+  const toggle = document.getElementById('theme-toggle');
+
+  // Check stored preference
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+    toggle.checked = true;
+  }
+
+  toggle.addEventListener('change', () => {
+    document.body.classList.toggle('dark-mode');
+
+    if (document.body.classList.contains('dark-mode')) {
+      localStorage.setItem('theme', 'dark');
+    } else {
+      localStorage.setItem('theme', 'light');
+    }
+  });
+
 }

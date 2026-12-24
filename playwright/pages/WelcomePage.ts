@@ -25,7 +25,7 @@ export class WelcomePage {
     return this.page.locator('p[id="welcome-message"] strong');
   }
 
-  // Buttons
+  // ButtonsF
   get homeButton(): Locator {
     return this.page.locator('button:has-text("Return to Home")');
   }
@@ -33,7 +33,6 @@ export class WelcomePage {
   get loginButton(): Locator {
     return this.page.locator('button:has-text("Return to Login Page")');
   }
-
 
   async clickReturnToHome() {
     await this.page.click('button:has-text("Return to Home")');
