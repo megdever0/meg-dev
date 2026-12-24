@@ -5,6 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My QA Portfolio</title>
+  <script>
+    if (localStorage.getItem('theme') !== 'light') {
+      document.documentElement.classList.add('dark-mode');
+    }
+  </script>
   <!-- Font Awesome first (for icons) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     crossorigin="anonymous" />
@@ -16,11 +21,12 @@
 <body>
   <nav>
     <div class="logo">
-      <a href="index.html"><strong>Meg QA</strong></a>
+      <a href="index.html"><strong>meg<span>dev</span></strong></a>
     </div>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
+      <a href="experience.html">Experience</a>
       <a href="projects.html">Projects</a>
       <!-- Dark mode toggle switch -->
       <label class="switch">
@@ -30,25 +36,89 @@
     </div>
   </nav>
 
-  <header>
-    <h1>Welcome to My QA Portfolio</h1>
-    <p>Showcasing automated tests, projects, and my QA skills.</p>
-    <div class="button-group">
-      <button onclick="window.location.href='https://github.com/megdever0'">
-        Check Out My GitHub <i class="fab fa-github"></i>
-      </button>
-      <button onclick="window.location.href='projects.html'">
-        View Projects
-      </button>
-      <button onclick="window.location.href='https://www.linkedin.com/in/megandevereux/'">
-        Check Out My LinkedIn <i class="fab fa-linkedin"></i>
-      </button>
+  <header class="home-hero">
+    <div class="home-intro">
+      <p class="home-eyebrow">MEG DEVEREUX  &nbsp; / &nbsp; SENIOR SYSTEMS ENGINEER – QA</p>
+      <h1>Thoughtful testing.<br>Reliable outcomes.</h1>
+      <p>
+        I'm Meg, a NYC-based QA professional working in Fintech. 
+        I take ownership of testing efforts, collaborate across product and engineering teams,
+         and help deliver reliable software experiences throughout the development lifecycle.
+      </p>
+      <p>
+       My approach combines hands-on testing, technical problem-solving, and practical
+        automation. From exploring application behavior and validating data, to building
+        Playwright regression tests, I focus on identifying risks and drive quality.
+      </p>
+      <div class="button-group">
+        <button onclick="window.location.href='https://github.com/megdever0'">
+          Check Out My GitHub <i class="fab fa-github"></i>
+        </button>
+        <button onclick="window.location.href='projects.html'">
+          View Projects
+        </button>
+        <button onclick="window.location.href='https://www.linkedin.com/in/megandevereux/'">
+          Check Out My LinkedIn <i class="fab fa-linkedin"></i>
+        </button>
+      </div>
     </div>
+
+    <aside class="home-mindset" aria-labelledby="mindset-title">
+      <p class="home-note-label">My QA mindset</p>
+      <h2 id="mindset-title">Ask better questions. Test what matters.</h2>
+      <ul>
+        <li><span>01</span><div><strong>Understand the context</strong><br>Clarify requirements, users, and risk.</div></li>
+        <li><span>02</span><div><strong>Explore beyond the happy path</strong><br>Look for edge cases and real-world gaps.</div></li>
+        <li><span>03</span><div><strong>Make quality collaborative</strong><br>Share clear findings with product and engineering.</div></li>
+      </ul>
+      <p class="home-location">New York City &nbsp;·&nbsp; Fintech QA</p>
+    </aside>
   </header>
+
+  <main class="home-main">
+    <section class="home-value" aria-labelledby="value-title">
+      <div class="home-section-heading">
+        <div>
+          <p class="home-note-label">WHAT I BRING</p>
+          <h2 id="value-title">Quality across the development lifecycle.</h2>
+        </div>
+        <p>I combine technical testing, collaboration, and automation to help teams deliver dependable software.</p>
+      </div>
+      <div class="home-value-grid">
+        <article>
+          <span>01 / QUALITY ENGINEERING</span>
+          <h3>Thoughtful test coverage</h3>
+          <p>I develop test strategies, explore application behavior, and identify defects through functional, regression, and end-to-end testing.</p>
+        </article>
+        <article>
+          <span>02 / OWNERSHIP &amp; COLLABORATION</span>
+          <h3>Driving quality forward</h3>
+          <p>I take ownership of testing efforts, mentor teammates, and collaborate with product and engineering teams throughout the development lifecycle.</p>
+        </article>
+        <article>
+          <span>03 / AUTOMATION &amp; IMPROVEMENT</span>
+          <h3>Smarter testing workflows</h3>
+          <p>I build Playwright regression tests and develop practical tools that reduce repetitive work and improve testing efficiency.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-human-quality" aria-labelledby="human-quality-title">
+      <div class="human-quality-heading">
+        <p class="home-note-label">Beyond the checklist</p>
+        <h2 id="human-quality-title">The Human Side<br>of <span>Quality</span></h2>
+      </div>
+      <div class="human-quality-copy">
+        <p class="human-quality-lead">AI and automation are powerful tools, but they don't replace the value of human judgment. I believe the best approach to quality combines technological efficiency with critical thinking, curiosity, and hands-on exploration.</p>
+        <p>Software is built for people, and testing should reflect that. Beyond verifying that functionality works, it's important to experience applications as real users would, uncovering unexpected behavior, usability issues, and friction that automated tests may overlook.</p>
+        <p>I use AI and automation to enhance my work, not replace the effort behind it. Technology should make us more effective, allowing us to focus on what matters: understanding software, challenging assumptions, and delivering better user experiences.</p>
+      </div>
+    </section>
+  </main>
 
   <!-- FOOTER -->
   <footer>
-    <p>&copy; 2026 megDever0</p>
+    <p>&copy; 2026 megDev</p>
     <div class="social-links">
       <a href='https://www.linkedin.com/in/megandevereux/' target="_blank" class="social-btn" aria-label="LinkedIn">
         <i class="fab fa-linkedin"></i>

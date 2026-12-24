@@ -27,6 +27,18 @@ if (form) {
     return { valid: true };
   }
 
+  const passwordVisibilityToggle = document.getElementById("password-visibility-toggle");
+  const passwordVisibilityIcon = passwordVisibilityToggle.querySelector("i");
+
+  passwordVisibilityToggle.addEventListener("click", () => {
+    const showPassword = passwordInput.type === "password";
+    passwordInput.type = showPassword ? "text" : "password";
+    passwordVisibilityToggle.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+    passwordVisibilityToggle.setAttribute("aria-pressed", String(showPassword));
+    passwordVisibilityIcon.classList.toggle("fa-eye", !showPassword);
+    passwordVisibilityIcon.classList.toggle("fa-eye-slash", showPassword);
+  });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
 
@@ -46,7 +58,7 @@ if (form) {
     const password = passwordInput.value.trim();
     const passwordValidation = validatePassword(password);
     if (!passwordValidation.valid) {
-      passwordInput.nextElementSibling.textContent = passwordValidation.error;
+      document.getElementById("passwordError").textContent = passwordValidation.error;
       valid = false;
     }
 
@@ -66,20 +78,13 @@ if (form) {
   /* Dark mode toggle */
   const toggle = document.getElementById('theme-toggle');
 
-  // Check stored preference
-  if (localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark-mode');
-    toggle.checked = true;
-  }
+  // Default to dark mode unless light mode was explicitly saved.
+  toggle.checked = localStorage.getItem('theme') !== 'light';
+  document.documentElement.classList.toggle('dark-mode', toggle.checked);
 
   toggle.addEventListener('change', () => {
-    document.body.classList.toggle('dark-mode');
-
-    if (document.body.classList.contains('dark-mode')) {
-      localStorage.setItem('theme', 'dark');
-    } else {
-      localStorage.setItem('theme', 'light');
-    }
+    document.documentElement.classList.toggle('dark-mode', toggle.checked);
+    localStorage.setItem('theme', toggle.checked ? 'dark' : 'light');
   });
 
 }

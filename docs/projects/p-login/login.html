@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Portal</title>
+    <script>
+        if (localStorage.getItem('theme') !== 'light') {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        crossorigin="anonymous" />
+    <link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">
+            <a href="../../index.html"><strong>meg<span>dev</span></strong></a>
+        </div>
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../about.html">About</a>
+            <a href="../../experience.html">Experience</a>
+            <a href="../../projects.html">Projects</a>
+
+            <!-- Dark mode toggle -->
+            <label class="switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider round"></span>
+            </label>
+        </div>
+    </nav>
+
+    <!-- LOGIN SECTION -->
+    <section class="login">
+        <div class="login-card">
+            <h2>Login Portal 🔐</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" autocomplete="off" placeholder="Enter username">
+                    <small class="error-message" id ='usernameError'></small>
+                </div>
+                <div class="form-group">
+                    <div class="password-label-row">
+                        <label for="password">Password</label>
+                        <div class="password-help">
+                            <button class="password-help-trigger" type="button" aria-label="Password requirements"
+                                aria-describedby="password-requirements">
+                                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                            </button>
+                            <div class="password-tooltip" id="password-requirements" role="tooltip">
+                                <strong>Password must include:</strong>
+                                <ul>
+                                    <li>At least 12 characters</li>
+                                    <li>At least one number</li>
+                                    <li>At least one uppercase letter</li>
+                                    <li>At least one special character</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="password" autocomplete="off" placeholder="Enter password">
+                        <button class="password-visibility-toggle" id="password-visibility-toggle" type="button"
+                            aria-label="Show password" aria-pressed="false" aria-controls="password">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <small class="error-message" id = 'passwordError'></small>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            <p id="success-message" style="display:none;">
+                Login successful! ✅
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 megDev0</p>
+        <div class="social-links">
+            <a href='https://www.linkedin.com/in/megandevereux/' target="_blank" class="social-btn"
+                aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href='https://github.com/megDever0' target="_blank" class="social-btn" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script src="../../javascript/login.js"></script>
+</body>
+
+</html>

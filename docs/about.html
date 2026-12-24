@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects - Meg QA Portfolio</title>
+    <script>
+        if (localStorage.getItem('theme') !== 'light') {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         crossorigin="anonymous" />
     <link rel="stylesheet" href="styles.css">
@@ -14,11 +19,12 @@
     <!-- NAVBAR -->
     <nav>
         <div class="logo">
-            <a href="index.html"><strong>Meg QA</strong></a>
+            <a href="index.html"><strong>meg<span>dev</span></strong></a>
         </div>
         <div class="nav-links">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
+            <a href="experience.html">Experience</a>
             <a href="projects.html">Projects</a>
 
             <!-- Dark mode toggle -->
@@ -40,15 +46,17 @@
         <!-- Background -->
         <h3>Background</h3>
         <p>
-            I’m a Quality Assurance Engineer based in NYC with a little over 3 years of experience.
+            I’m a Quality Assurance Engineer based in NYC with a 4 years of experience.
             I have a Bachelor’s Degree in Computer Science. During college, I worked as a consultant
             in the campus library computer labs, helping students and staff with tech issues. After graduating,
-            I completed a DevOps/Software Engineering internship, and then I started my current role as a QA Engineer.
+            I completed a DevOps/Software Engineering internship, and then I started my professional career as a QA Engineer in the Fintech space.
+            In the last year I have been promoted to Senior Systems Engineer in QA where I lead testing efforts, mentorteam members, and drive quality initiatives across projects.
+            I also head client implemntations testing, ensuring that all deliverables meet quality standards and client expectations.
         </p>
         <p>
             In my role, I mostly focus on manual testing of web applications. I create test plans,
             find bugs, collaborate with developers and product teams to solve problems, guide testing strategy,
-            and refine requirements. Over the last year, I’ve started learning Playwright for automated testing.
+            and refine requirements. Over the past few year, I’ve started learning Playwright for automated testing.
             I’ve built test suites that save time on regression testing and show the power of automation in QA.
         </p>
     </section>
@@ -93,7 +101,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 megDever0</p>
+        <p>&copy; 2026 megDev</p>
         <div class="social-links">
             <a href='https://www.linkedin.com/in/megandevereux/' target="_blank" class="social-btn"
                 aria-label="LinkedIn">
